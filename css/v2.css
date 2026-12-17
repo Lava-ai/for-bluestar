@@ -1,0 +1,638 @@
+/* ==========================================================================
+   Birthday Journal · For Bluestar — second edition additions
+   Loaded after style.css; the shared paper/quiz/letter/gift systems stay there.
+   ========================================================================== */
+
+:root {
+  --dusk: #7f93a6;
+  --dusk-deep: #62788c;
+}
+
+/* ==========================================================================
+   Cover — Birthday Journal / For Bluestar
+   ========================================================================== */
+.cover__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-top: 4px;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: .14em;
+  line-height: 1.6;
+}
+
+.cover__star {
+  display: inline-flex;
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: var(--dusk);
+}
+
+.cover__star svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cover__stage {
+  padding: 26px 0 20px;
+}
+
+.cover__title {
+  margin: 0;
+}
+
+.cover__title-small {
+  margin-bottom: 2px;
+  padding-left: .02em;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: clamp(31px, 8.4vw, 39px);
+  font-weight: 400;
+  letter-spacing: .03em;
+  line-height: 1;
+}
+
+.cover__title-big {
+  padding-left: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(78px, 22vw, 104px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: .9;
+  text-shadow: none;
+}
+
+.cover__sub {
+  margin-top: 14px;
+  padding-left: .22em;
+  color: var(--rose-deep);
+  font-size: 16px;
+  letter-spacing: .22em;
+}
+
+.cover__inscription {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: 28px;
+  color: var(--ink);
+  text-align: center;
+}
+
+.cover__verse {
+  color: var(--ink-soft);
+  font-family: var(--font-kai);
+  font-size: 14.5px;
+  letter-spacing: .04em;
+  line-height: 1.95;
+}
+
+.cover__source {
+  margin-top: 3px;
+  color: var(--ink-faint);
+  font-family: var(--font-kai);
+  font-size: 10.5px;
+  letter-spacing: .05em;
+  line-height: 1.6;
+}
+
+.cover__blessing {
+  margin-top: 18px;
+  color: var(--ink);
+  font-family: var(--font-kai);
+  font-size: clamp(19px, 5.2vw, 22px);
+  font-weight: 300;
+  letter-spacing: .06em;
+  line-height: 1.7;
+}
+
+.cover__sign {
+  margin-top: 6px;
+  color: var(--rose-deep);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-style: italic;
+  letter-spacing: .02em;
+  line-height: 1.5;
+}
+
+.js .cover__inscription {
+  animation: fade-up .95s var(--ease-out) .8s both;
+}
+
+.tape--cover-v2 {
+  top: 2px;
+  left: 16%;
+  width: 100px;
+  height: 23px;
+  transform: rotate(-6deg);
+}
+
+/* Music control sits at the top-right so it rarely covers text or captions.
+   The cover keeps its clean opening button; the floating toggle is hidden while the cover is in view. */
+.music-toggle-wrap {
+  top: calc(12px + env(safe-area-inset-top));
+  right: max(12px, calc((100vw - 480px) / 2 + 12px));
+  bottom: auto;
+  transition: opacity .28s ease, transform .28s ease, visibility .28s ease;
+}
+
+.is-cover-visible .music-toggle-wrap {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+.music-toggle {
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 250, 240, .84);
+  box-shadow: 0 6px 16px rgba(61, 43, 31, .14);
+}
+
+.music-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==========================================================================
+   Contents
+   ========================================================================== */
+.contents {
+  position: relative;
+  padding: 62px var(--pad) 56px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 260px);
+}
+
+.contents__head {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.contents__title {
+  margin-top: 4px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(42px, 11.5vw, 56px);
+  font-weight: 400;
+  letter-spacing: .01em;
+  line-height: 1.15;
+}
+
+.contents__note {
+  margin-top: 10px;
+  color: var(--ink-faint);
+  font-size: 12.5px;
+  letter-spacing: .04em;
+  line-height: 1.8;
+}
+
+.contents__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contents__item a {
+  display: flex;
+  align-items: baseline;
+  gap: 15px;
+  padding: 12px 2px;
+  border-bottom: 1px dashed rgba(125, 100, 80, .16);
+  color: var(--ink);
+  text-decoration: none;
+  transition: color .2s ease, padding-left .25s var(--ease-out);
+}
+
+.contents__item a:hover {
+  padding-left: 5px;
+  color: var(--rose-deep);
+}
+
+.contents__no {
+  flex: 0 0 26px;
+  color: var(--rose-deep);
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: .03em;
+  line-height: 1.3;
+}
+
+.contents__label {
+  font-size: 16.5px;
+  letter-spacing: .03em;
+  line-height: 1.7;
+}
+
+.contents__item a::after {
+  content: "→";
+  margin-left: auto;
+  padding-left: 10px;
+  color: rgba(183, 107, 93, .55);
+  font-family: var(--font-kai);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.quiz-question {
+  text-wrap: balance;
+  white-space: pre-line;
+}
+
+.section-lead,
+.letter__body p {
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   Chapters & photographs
+   ========================================================================== */
+.chapter--story {
+  padding-top: 60px;
+  padding-bottom: 50px;
+}
+
+.chapter--1 {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 280px);
+}
+
+.chapter--2 {
+  background: linear-gradient(180deg, rgba(232, 201, 138, .09), rgba(232, 201, 138, 0) 330px);
+}
+
+.chapter--3 {
+  background: linear-gradient(180deg, rgba(149, 161, 133, .09), rgba(149, 161, 133, 0) 340px);
+}
+
+.chapter--4 {
+  background: linear-gradient(180deg, rgba(127, 147, 166, .1), rgba(127, 147, 166, 0) 340px);
+}
+
+.chapter--5 {
+  background: linear-gradient(180deg, rgba(209, 143, 128, .09), rgba(209, 143, 128, 0) 340px);
+}
+
+.chapter--6 {
+  background: linear-gradient(180deg, rgba(232, 201, 138, .10), rgba(232, 201, 138, 0) 340px);
+}
+
+.chapter--7 {
+  background: linear-gradient(180deg, rgba(183, 107, 93, .08), rgba(183, 107, 93, 0) 340px);
+}
+
+.snapshot {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0 auto 30px;
+  padding: 9px 9px 0;
+  border-radius: 2px;
+  background: #fffaf0;
+  box-shadow: 0 14px 30px rgba(75, 53, 38, .15), 0 2px 5px rgba(75, 53, 38, .06);
+}
+
+.snapshot > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1px;
+  filter: saturate(.95) sepia(.04);
+}
+
+.snapshot figcaption {
+  padding: 13px 8px 16px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  letter-spacing: .02em;
+  line-height: 1.85;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.snapshot figcaption p + p {
+  margin-top: 7px;
+}
+
+.snapshot--wide {
+  width: 100%;
+}
+
+.snapshot--square {
+  width: 92%;
+}
+
+.snapshot--portrait {
+  width: 84%;
+}
+
+.snapshot--phone {
+  width: 58%;
+  padding-top: 7px;
+  padding-bottom: 0;
+}
+
+.snapshot--phone > img {
+  border-radius: 2px;
+}
+
+.snapshot > .tape {
+  top: -11px;
+  left: 50%;
+  width: 84px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.tape--dusk {
+  --tape-color: rgba(127, 147, 166, .68);
+}
+
+.photo-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  margin: 0 0 30px;
+}
+
+.photo-row .snapshot {
+  width: 100%;
+  margin: 0;
+}
+
+.photo-row .snapshot figcaption {
+  padding: 12px 6px 14px;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.date-milestone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: max-content;
+  max-width: 100%;
+  margin: 16px auto 30px;
+  padding: 13px 26px;
+  border: 1px dashed rgba(183, 107, 93, .4);
+  border-radius: 3px;
+  background: rgba(250, 239, 220, .62);
+  box-shadow: 0 4px 10px rgba(75, 53, 38, .05);
+  color: var(--rose-deep);
+}
+
+.date-milestone__date {
+  color: var(--terracotta);
+  font-family: var(--font-display);
+  font-size: 27px;
+  letter-spacing: .03em;
+  line-height: 1.2;
+}
+
+.date-milestone__label {
+  color: var(--ink-soft);
+  font-size: 12px;
+  letter-spacing: .18em;
+  line-height: 1.6;
+}
+
+.story-note {
+  max-width: 30em;
+  margin: 28px auto 8px;
+  padding: 4px 0 4px 18px;
+  border-left: 1.5px solid rgba(183, 107, 93, .35);
+}
+
+.story-note p {
+  margin-bottom: 10px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  letter-spacing: .02em;
+  line-height: 1.95;
+  text-wrap: pretty;
+}
+
+.story-note p:last-child {
+  margin-bottom: 0;
+}
+
+.story-note .story-note__present {
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Final page details
+   ========================================================================== */
+.voucher__title {
+  font-size: 19px;
+  letter-spacing: .08em;
+}
+
+.ps-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: 330px;
+  margin: 26px auto 0;
+  padding: 0 6px;
+}
+
+.ps-note__stamp {
+  display: grid;
+  width: 46px;
+  height: 54px;
+  flex: none;
+  border: 1px dashed rgba(125, 100, 80, .42);
+  border-radius: 2px;
+  background: #f0dfc8;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: .02em;
+  line-height: 1;
+  place-items: center;
+  box-shadow: 0 3px 8px rgba(75, 53, 38, .08);
+  transform: rotate(-3deg);
+}
+
+.ps-note__text {
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  letter-spacing: .02em;
+  line-height: 1.95;
+  text-align: left;
+}
+
+.footer__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--ink-faint);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.footer p.footer__credit {
+  margin: 0;
+  color: var(--ink-faint);
+  font-family: var(--font-kai);
+  font-size: 11.5px;
+  font-style: normal;
+  letter-spacing: .05em;
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   Responsive adjustments for the second edition
+   ========================================================================== */
+@media (max-width: 420px) {
+  .cover__title-big {
+    font-size: clamp(72px, 21vw, 94px);
+  }
+
+  .cover__title-small {
+    font-size: clamp(29px, 8vw, 36px);
+  }
+
+  .cover__inscription {
+    margin-top: 22px;
+  }
+
+  .cover__verse {
+    font-size: 13.8px;
+  }
+
+  .cover__blessing {
+    font-size: 19px;
+  }
+
+  .snapshot--square {
+    width: 94%;
+  }
+
+  .snapshot--portrait {
+    width: 86%;
+  }
+
+  .snapshot--phone {
+    width: 60%;
+  }
+
+  .snapshot figcaption {
+    padding: 12px 6px 14px;
+    font-size: 13.4px;
+  }
+
+  .photo-row {
+    gap: 12px;
+  }
+
+  .contents__label {
+    font-size: 15.5px;
+  }
+
+  .ps-note {
+    gap: 11px;
+    max-width: 300px;
+  }
+
+  .ps-note__text {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 350px) {
+  .photo-row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .snapshot--portrait {
+    width: 88%;
+  }
+
+  .cover__verse {
+    font-size: 12.8px;
+  }
+
+  .cover__blessing {
+    font-size: 18px;
+  }
+
+  .contents__label {
+    font-size: 15px;
+  }
+}
+
+@media (max-height: 700px) {
+  .cover {
+    padding-top: 18px;
+    padding-bottom: 16px;
+  }
+
+  .cover__stage {
+    padding: 14px 0 8px;
+  }
+
+  .cover__title-small {
+    font-size: clamp(25px, 7.2vw, 32px);
+  }
+
+  .cover__title-big {
+    font-size: clamp(62px, 19vw, 84px);
+  }
+
+  .cover__sub {
+    margin-top: 8px;
+    font-size: 14.5px;
+  }
+
+  .cover__inscription {
+    margin-top: 14px;
+  }
+
+  .cover__verse {
+    font-size: 12.5px;
+    line-height: 1.75;
+  }
+
+  .cover__source {
+    font-size: 9.5px;
+  }
+
+  .cover__blessing {
+    margin-top: 10px;
+    font-size: 17px;
+  }
+
+  .cover__sign {
+    margin-top: 3px;
+    font-size: 14px;
+  }
+
+  .cover__bottom {
+    gap: 7px;
+    padding-top: 12px;
+  }
+
+  .cover .button--open {
+    min-width: 216px;
+    padding: 12px 22px;
+  }
+
+  .cover__hint {
+    font-size: 11px;
+  }
+
+}

@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light only">
+  <meta name="theme-color" content="#f7efe0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="一本写给 Bluestar 的生日回忆录。">
+  <title>Birthday Journal · For Bluestar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7efe0'/%3E%3Cpath d='M32 11l5.6 16.7h17.6L41.6 38.1 47 55 32 44.5 17 55l5.4-16.9L8.8 27.7h17.6z' fill='%237f93a6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/v2.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#contents">跳到目录</a>
+
+  <div class="music-toggle-wrap">
+    <button class="music-toggle" id="musicToggle" type="button" aria-label="播放背景音乐 Ukulele Song — Rafael Krux" aria-pressed="false" title="BGM · Ukulele Song — Rafael Krux" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 18V5l10-2v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="16.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+    </button>
+    <audio id="bgMusic" loop preload="none"></audio>
+  </div>
+
+  <main class="book" id="top">
+    <noscript><p class="noscript">这个页面需要开启 JavaScript 才能正常翻页。</p></noscript>
+
+    <!-- ───────────────────────── 封面 ───────────────────────── -->
+    <section class="cover" id="cover" aria-labelledby="coverTitle">
+      <div class="cover__top">
+        <span class="cover__eyebrow">
+          <span class="cover__star" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z" fill="currentColor"/></svg>
+          </span>
+          For Bluestar
+        </span>
+        <span class="date-mark" aria-label="十二月二十二日">12·22</span>
+      </div>
+
+      <div class="cover__stage">
+        <span class="tape tape--cover tape--cover-v2" aria-hidden="true"></span>
+
+        <h1 class="cover__title" id="coverTitle">
+          <span class="cover__title-small">Birthday</span>
+          <span class="cover__title-big">Journal</span>
+        </h1>
+
+        <p class="cover__sub">亲爱的小宝</p>
+
+        <div class="cover__inscription">
+          <p class="cover__verse">野有蔓草，零露漙兮。<br>有美一人，清扬婉兮。</p>
+          <p class="cover__source">——《诗经·郑风·野有蔓草》</p>
+          <p class="cover__blessing">祝我的清扬生日快乐。</p>
+          <p class="cover__sign">—— Lava</p>
+        </div>
+
+        <img class="cover__sprig" src="assets/decor/sprig.svg" alt="" aria-hidden="true">
+      </div>
+
+      <div class="cover__bottom">
+        <a class="button button--open" id="openBook" href="#contents">
+          翻开这本手账
+          <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <p class="cover__hint">轻触封面，从这一页开始。</p>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 目录 ───────────────────────── -->
+    <section class="contents" id="contents" aria-labelledby="contents-title">
+      <header class="contents__head reveal">
+        <p class="kicker kicker--center"><span class="kicker__rule"></span>目录<span class="kicker__rule"></span></p>
+        <h2 class="contents__title" id="contents-title">Contents</h2>
+        <p class="contents__note">点一下章节名，可以直接翻过去。</p>
+      </header>
+
+      <ol class="contents__list">
+        <li class="contents__item reveal"><a href="#chapter-1"><span class="contents__no">01</span><span class="contents__label">从新华书店开始</span></a></li>
+        <li class="contents__item reveal"><a href="#chapter-2"><span class="contents__no">02</span><span class="contents__label">最轻松的夏天</span></a></li>
+        <li class="contents__item reveal"><a href="#chapter-3"><span class="contents__no">03</span><span class="contents__label">你去远方，心若比邻</span></a></li>
+        <li class="contents__item reveal"><a href="#chapter-4"><span class="contents__no">04</span><span class="contents__label">大视频时代</span></a></li>
+        <li class="contents__item reveal"><a href="#chapter-5"><span class="contents__no">05</span><span class="contents__label">第一次去深圳陪你过生日</span></a></li>
+        <li class="contents__item reveal"><a href="#chapter-6"><span class="contents__no">06</span><span class="contents__label">第一次音律联觉</span></a></li>
+        <li class="contents__item reveal"><a href="#chapter-7"><span class="contents__no">07</span><span class="contents__label">第二次音律联觉</span></a></li>
+        <li class="contents__item reveal"><a href="#quiz"><span class="contents__no">08</span><span class="contents__label">小问题</span></a></li>
+        <li class="contents__item reveal"><a href="#letter"><span class="contents__no">09</span><span class="contents__label">想对你说</span></a></li>
+        <li class="contents__item reveal"><a href="#gift"><span class="contents__no">10</span><span class="contents__label">下一页</span></a></li>
+      </ol>
+    </section>
+
+    <!-- ───────────────────────── 01 从新华书店开始 ───────────────────────── -->
+    <section class="chapter chapter--story chapter--1" id="chapter-1" aria-labelledby="chapter-1-title">
+      <header class="section-head reveal">
+        <p class="kicker"><span class="kicker__no">01</span><span class="kicker__rule"></span>高中</p>
+        <h2 id="chapter-1-title">从新华书店<span class="mark">开始</span></h2>
+        <p class="section-lead">高中时，新华书店里多了一个不看书的人。</p>
+      </header>
+
+      <figure class="snapshot snapshot--square reveal" id="photo-01" style="--tilt: -1.2deg;">
+        <span class="tape tape--sage" aria-hidden="true"></span>
+        <img src="assets/photos/01-high-school-library.jpg" width="1600" height="1600" alt="高中新华书店里，女生趴在桌上睡着了，旁边放着书和水杯" loading="lazy" decoding="async">
+        <figcaption>
+          <p>高中时候去新华书店，好像杨金灿也在。或许那时候我们去得最多的地方，就是新华书店吧。</p>
+          <p>那时候还没在一起；而且我是个不乐意看书的人——想必去那边，是为了看你。</p>
+        </figcaption>
+      </figure>
+
+      <div class="date-milestone reveal" style="--tilt: -0.7deg;" role="note" aria-label="2023年9月28日，我们在一起">
+        <span class="date-milestone__date">2023.09.28</span>
+        <span class="date-milestone__label">我们在一起</span>
+      </div>
+
+      <figure class="snapshot snapshot--square reveal" id="photo-02" style="--tilt: 1.1deg;">
+        <span class="tape tape--rose" aria-hidden="true"></span>
+        <img src="assets/photos/02-nanyan-lake-bird.jpg" width="1600" height="1600" alt="南艳湖公园的小路上，一个穿黑衣的人蹲在地上拍照" loading="lazy" decoding="async">
+        <figcaption>
+          <p>高考前，我在南艳湖公园发现一只野生黑脸噪鹛。黑色的，声音大大的，而且很好看。</p>
+        </figcaption>
+      </figure>
+
+      <figure class="snapshot snapshot--wide reveal" id="photo-03" style="--tilt: -0.7deg;">
+        <span class="tape tape--butter" aria-hidden="true"></span>
+        <img src="assets/photos/03-graduation-party.jpg" width="1600" height="1200" alt="毕业晚会上的合照，女生比着耶，男生穿着校服" loading="lazy" decoding="async">
+        <figcaption>
+          <p>毕业啦，毕业晚会！那时候你还很娇羞，我也很青涩；拉着你只拍了两张，还不敢靠得太近。</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ───────────────────────── 02 最轻松的夏天 ───────────────────────── -->
+    <section class="chapter chapter--story chapter--2" id="chapter-2" aria-labelledby="chapter-2-title">
+      <header class="section-head reveal">
+        <p class="kicker"><span class="kicker__no">02</span><span class="kicker__rule"></span>暑假</p>
+        <h2 id="chapter-2-title">最轻松的<span class="mark">夏天</span></h2>
+      </header>
+
+      <figure class="snapshot snapshot--portrait reveal" id="photo-04" style="--tilt: 1.1deg;">
+        <span class="tape tape--butter" aria-hidden="true"></span>
+        <img src="assets/photos/04-deepspace-merch.jpg" width="1200" height="1600" alt="桌上的恋与深空周边纸袋，旁边有人比着耶" loading="lazy" decoding="async">
+        <figcaption>
+          <p>最轻松的暑假！考完了，你带我去买恋与深空的周边。（指指点点）</p>
+        </figcaption>
+      </figure>
+
+      <figure class="snapshot snapshot--wide reveal" id="photo-05" style="--tilt: -0.6deg;">
+        <span class="tape tape--rose" aria-hidden="true"></span>
+        <img src="assets/photos/05-your-name-movie.jpg" width="1600" height="900" alt="电影院里播放着《你的名字》的银幕" loading="lazy" decoding="async">
+        <figcaption>
+          <p>跟我去补票《你的名字》好看！</p>
+        </figcaption>
+      </figure>
+
+      <figure class="snapshot snapshot--square reveal" id="photo-06" style="--tilt: 0.9deg;">
+        <span class="tape tape--sage" aria-hidden="true"></span>
+        <img src="assets/photos/06-cat-cafe.jpg" width="1220" height="1220" alt="怀里抱着一只深色卷毛猫" loading="lazy" decoding="async">
+        <figcaption>
+          <p>第一次（？）去猫咖，好像是在万象城噢。</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ───────────────────────── 03 你去远方，心若比邻 ───────────────────────── -->
+    <section class="chapter chapter--story chapter--3" id="chapter-3" aria-labelledby="chapter-3-title">
+      <header class="section-head reveal">
+        <p class="kicker"><span class="kicker__no">03</span><span class="kicker__rule"></span>远方</p>
+        <h2 id="chapter-3-title">你去远方，<span class="mark">心若比邻</span></h2>
+      </header>
+
+      <figure class="snapshot snapshot--portrait reveal" id="photo-07" style="--tilt: -1deg;">
+        <span class="tape tape--rose" aria-hidden="true"></span>
+        <img src="assets/photos/07-dalian-heart-shell.jpg" width="1000" height="1250" alt="手里捏着一枚心形的贝壳，壳里还有一颗小螺" loading="lazy" decoding="async">
+        <figcaption>
+          <p>你去大连玩，给我捡的心形贝壳。喜欢。</p>
+        </figcaption>
+      </figure>
+
+      <figure class="snapshot snapshot--portrait reveal" id="photo-08" style="--tilt: 0.9deg;">
+        <span class="tape tape--butter" aria-hidden="true"></span>
+        <img src="assets/photos/08-nanyan-lake-swing.jpg" width="1200" height="1600" alt="她在南艳湖公园的晴朗绿地上荡秋千" loading="lazy" decoding="async">
+        <figcaption>
+          <p>回学校必玩项目，逛南艳湖。</p>
+        </figcaption>
+      </figure>
+
+      <figure class="snapshot snapshot--wide reveal" id="photo-09" style="--tilt: -0.7deg;">
+        <span class="tape tape--sage" aria-hidden="true"></span>
+        <img src="assets/photos/09-old-home-hill.jpg" width="1600" height="1200" alt="草地边两人的自拍，身后是空地和远处的楼房" loading="lazy" decoding="async">
+        <figcaption>
+          <p>第一次去我家那边。那座小山破，是我小时候的家的旧址，有种时间和空间重叠的感觉。</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ───────────────────────── 04 大视频时代 ───────────────────────── -->
+    <section class="chapter chapter--story chapter--4" id="chapter-4" aria-labelledby="chapter-4-title">
+      <header class="section-head reveal">
+        <p class="kicker"><span class="kicker__no">04</span><span class="kicker__rule"></span>异地</p>
+        <h2 id="chapter-4-title">大<span class="mark">视频</span>时代</h2>
+        <p class="section-lead">上学了，异地恋，大视频时代。</p>
+      </header>
+
+      <figure class="snapshot snapshot--portrait reveal" id="photo-10" style="--tilt: -1deg;">
+        <span class="tape tape--dusk" aria-hidden="true"></span>
+        <img src="assets/photos/10-long-distance-tablet.jpg" width="1200" height="1600" alt="他在书桌前，平板上开着视频通话，桌上摊着笔记本" loading="lazy" decoding="async">
+        <figcaption>
+          <p>那段时间也是磨合期，很不容易。</p>
+        </figcaption>
+      </figure>
+
+      <figure class="snapshot snapshot--phone reveal" id="photo-11" style="--tilt: 0.5deg;">
+        <img src="assets/photos/11-long-distance-video-call.jpg" width="900" height="2000" alt="视频通话截图，她对着镜头比兔耳朵，聊天框里有人在说亲一口" loading="lazy" decoding="async">
+        <figcaption>
+          <p>但是很幸运，我们都走过来了。</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ───────────────────────── 05 第一次去深圳陪你过生日 ───────────────────────── -->
+    <section class="chapter chapter--story chapter--5" id="chapter-5" aria-labelledby="chapter-5-title">
+      <header class="section-head reveal">
+        <p class="kicker"><span class="kicker__no">05</span><span class="kicker__rule"></span>深圳</p>
+        <h2 id="chapter-5-title">第一次去<span class="mark">深圳</span>陪你过生日</h2>
+      </header>
+
+      <figure class="snapshot snapshot--wide reveal" id="photo-12" style="--tilt: 0.7deg;">
+        <span class="tape tape--rose" aria-hidden="true"></span>
+        <img src="assets/photos/12-shenzhen-selfie.jpg" width="1600" height="1200" alt="深圳户外的两人近距离自拍" loading="lazy" decoding="async">
+        <figcaption>
+          <p>第一次去深圳。</p>
+        </figcaption>
+      </figure>
+
+      <div class="photo-row">
+        <figure class="snapshot reveal" id="photo-13" style="--tilt: -1deg;">
+          <img src="assets/photos/13-shenzhen-heart-hands.jpg" width="1200" height="1600" alt="日出时的海边，两只手拼成心形" loading="lazy" decoding="async">
+          <figcaption>
+            <p>深圳湾的日出。</p>
+          </figcaption>
+        </figure>
+        <figure class="snapshot reveal" id="photo-14" style="--tilt: 1deg;">
+          <img src="assets/photos/14-shenzhen-cake.jpg" width="1200" height="1600" alt="两人一起切一个水果奶油蛋糕" loading="lazy" decoding="async">
+          <figcaption>
+            <p>红会的蛋糕。</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="story-note reveal">
+        <p>背你走路、去红会吃蛋糕、见了很多人。</p>
+        <p>之前一直是异地，你那边没人认识我；那一次走进你的朋友圈，名分到手，开心。</p>
+        <p class="story-note__present">今年我也想去，但是实在来不及，满是遗憾。</p>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 06 第一次音律联觉 ───────────────────────── -->
+    <section class="chapter chapter--story chapter--6" id="chapter-6" aria-labelledby="chapter-6-title">
+      <header class="section-head reveal">
+        <p class="kicker"><span class="kicker__no">06</span><span class="kicker__rule"></span>第一次</p>
+        <h2 id="chapter-6-title">第一次<span class="mark">音律联觉</span></h2>
+      </header>
+
+      <figure class="snapshot snapshot--portrait reveal" id="photo-15" style="--tilt: -0.8deg;">
+        <span class="tape tape--butter" aria-hidden="true"></span>
+        <img src="assets/photos/15-concert-plush.jpg" width="1200" height="1600" alt="演出场馆里举着一只毛绒玩偶" loading="lazy" decoding="async">
+        <figcaption>
+          <p>第一次的音律联觉。</p>
+        </figcaption>
+      </figure>
+
+      <figure class="snapshot snapshot--wide reveal" id="photo-16" style="--tilt: 0.7deg;">
+        <span class="tape tape--sage" aria-hidden="true"></span>
+        <img src="assets/photos/16-concert-selfie.jpg" width="1600" height="1200" alt="场馆里和同好们的合照" loading="lazy" decoding="async">
+        <figcaption>
+          <p>在场馆里。</p>
+        </figcaption>
+      </figure>
+
+      <figure class="snapshot snapshot--portrait reveal" id="photo-17" style="--tilt: -0.9deg;">
+        <span class="tape tape--rose" aria-hidden="true"></span>
+        <img src="assets/photos/17-shanghai-heart-hands.jpg" width="1200" height="1600" alt="上海夜景前，两只手拼成心形，远处有东方明珠" loading="lazy" decoding="async">
+        <figcaption>
+          <p>上海的夜。</p>
+        </figcaption>
+      </figure>
+
+      <div class="story-note reveal">
+        <p>第一次去看音律联觉，开始带你入坑明日方舟。</p>
+        <p>大粥批时代开始。</p>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 07 第二次音律联觉 ───────────────────────── -->
+    <section class="chapter chapter--story chapter--7" id="chapter-7" aria-labelledby="chapter-7-title">
+      <header class="section-head reveal">
+        <p class="kicker"><span class="kicker__no">07</span><span class="kicker__rule"></span>第二次</p>
+        <h2 id="chapter-7-title">第二次<span class="mark">音律联觉</span></h2>
+      </header>
+
+      <figure class="snapshot snapshot--wide reveal" id="photo-18" style="--tilt: 0.7deg;">
+        <span class="tape tape--sage" aria-hidden="true"></span>
+        <img src="assets/photos/18-concert-arena.jpg" width="1600" height="1200" alt="大型场馆内部，远处是舞台和屏幕" loading="lazy" decoding="async">
+        <figcaption>
+          <p>第二次的音律联觉。</p>
+        </figcaption>
+      </figure>
+
+      <figure class="snapshot snapshot--portrait reveal" id="photo-19" style="--tilt: -0.9deg;">
+        <span class="tape tape--rose" aria-hidden="true"></span>
+        <img src="assets/photos/19-cosplay-polaroid.jpg" width="1200" height="1600" alt="手里拿着一张拍立得，照片里是两位 cos 装扮的人" loading="lazy" decoding="async">
+        <figcaption>
+          <p>拍立得里的 cos。</p>
+        </figcaption>
+      </figure>
+
+      <figure class="snapshot snapshot--wide reveal" id="photo-20" style="--tilt: 0.6deg;">
+        <img src="assets/photos/20-concert-hotel.jpg" width="1600" height="1200" alt="她抱着年泡泡躺在床上" loading="lazy" decoding="async">
+        <figcaption>
+          <p>抱着年泡泡。</p>
+        </figcaption>
+      </figure>
+
+      <div class="story-note reveal">
+        <p>第二次去看音律联觉，你开始出cos了。</p>
+        <p>大cos时代开始。</p>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 08 小问题 ───────────────────────── -->
+    <section class="chapter chapter--quiz" id="quiz" aria-labelledby="quizTitle">
+      <header class="section-head reveal">
+        <p class="kicker"><span class="kicker__no">08</span><span class="kicker__rule"></span>小问题</p>
+        <h2 id="quizTitle">翻到下一页之前，<br><span class="mark">先回答我</span>。</h2>
+        <p class="section-lead">别紧张，我舍不得为难你。</p>
+      </header>
+
+      <div class="quiz-card reveal" id="quizCard">
+        <span class="tape tape--quiz" aria-hidden="true"></span>
+        <div class="stamps" id="stamps" aria-hidden="true">
+          <span class="stamp" data-stamp="0">1</span>
+          <span class="stamp" data-stamp="1">2</span>
+          <span class="stamp" data-stamp="2">3</span>
+        </div>
+
+        <div class="quiz-body" id="quizBody">
+          <p class="quiz-count" id="quizCount" aria-live="polite">第 1 / 3 题</p>
+          <h3 class="quiz-question" id="quizQuestion"></h3>
+          <div class="quiz-options" id="quizOptions" role="group" aria-labelledby="quizQuestion"></div>
+          <p class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></p>
+          <div class="quiz-tools">
+            <button class="text-button" id="hintButton" type="button" aria-expanded="false" aria-controls="quizHint">给我一点提示</button>
+          </div>
+          <p class="quiz-hint" id="quizHint" hidden></p>
+        </div>
+
+        <div class="quiz-done" id="quizDone" hidden>
+          <p class="quiz-done__title">三枚印章，都盖好了。</p>
+          <p class="quiz-done__text">下一页的胶带已经松开。<br>先来看看我想对你说的话吧。</p>
+          <a class="button button--ghost" href="#letter">
+            往下翻，读一读这封信
+            <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── 09 想对你说 ───────────────────────── -->
+    <section class="chapter chapter--letter" id="letter" aria-labelledby="letterTitle">
+      <header class="section-head reveal">
+        <p class="kicker"><span class="kicker__no">09</span><span class="kicker__rule"></span>想对你说</p>
+        <h2 id="letterTitle">有些话，写在<span class="mark">这里</span>。</h2>
+      </header>
+
+      <article class="letter reveal">
+        <span class="tape tape--butter tape--letter" aria-hidden="true"></span>
+        <span class="letter__postmark" aria-hidden="true">12·22</span>
+        <p class="letter__to">亲爱的小宝：</p>
+        <div class="letter__body">
+          <p>生日快乐。</p>
+          <p>把这二十张照片从头翻了一遍，才发现我们已经从高中新华书店走到了现在。那时候我还不爱看书，去新华书店只是为了看你；后来我们在一起，毕业，去了一些地方，也隔着屏幕度过了很长一段异地。</p>
+          <p>那段时间是磨合期，很不容易；但很幸运，我们都走过来了。第一次去深圳陪你过生日，我走进了你的朋友圈；第二次去音律联觉，你开始出 cos。你一点点变成自己喜欢的角色的样子，我都在旁边看着。</p>
+          <p>今年没能去深圳陪你过生日，是真的遗憾。但有些话，还是想在这一页写给你：喜欢你认真做一件事的样子，也喜欢你穿成喜欢的角色的样子。新的一岁，愿你想看的演出都能看到，想出的角色都能出，想去的地方，都有人陪你走。</p>
+        </div>
+        <p class="letter__sign">—— Lava</p>
+        <p class="letter__date">2026.12.22</p>
+      </article>
+
+      <p class="letter__after reveal">信写到这里，下一页该拆礼物了。</p>
+      <a class="next-link reveal" href="#gift">
+        翻到下一页
+        <svg class="icon icon--down" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- ───────────────────────── 10 礼物 · 下一页 ───────────────────────── -->
+    <section class="chapter chapter--gift" id="gift" aria-labelledby="giftTitle">
+      <header class="section-head section-head--center reveal">
+        <p class="kicker kicker--center"><span class="kicker__no">10</span><span class="kicker__rule"></span>礼物</p>
+        <h2 id="giftTitle">下一页</h2>
+        <p class="section-lead">前面的回忆先停在这里。<br>这一页，是我留给你的礼物。</p>
+      </header>
+
+      <div class="gift-wrap reveal">
+        <div class="sealed" id="giftSealed">
+          <span class="tape tape--seal tape--seal-a" aria-hidden="true"></span>
+          <span class="tape tape--seal tape--seal-b" aria-hidden="true"></span>
+          <div class="sealed__inner">
+            <span class="sealed__seal" aria-hidden="true">12·22</span>
+            <p class="sealed__eyebrow">SEALED WITH LOVE</p>
+            <p class="sealed__title" id="sealedTitle">这一页，还封着。</p>
+            <p class="sealed__text" id="sealedText">先去前面集齐三枚印章，再来拆它。</p>
+            <button class="button button--tear" id="tearTape" type="button" hidden>
+              撕开胶带
+              <svg class="icon icon--heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 20.5S4 15.6 4 9.5C4 6.5 6.4 4.5 9 4.5c1.5 0 2.7.7 3 1.7.3-1 1.5-1.7 3-1.7 2.6 0 5 2 5 5 0 6.1-8 11-8 11z" fill="currentColor"/>
+              </svg>
+            </button>
+            <a class="sealed__back" id="sealedBack" href="#quiz">回到小问题</a>
+          </div>
+        </div>
+
+        <div class="gift-reveal" id="giftReveal" hidden>
+          <article class="voucher" id="voucher" aria-label="生日礼物兑换券：凭此截图找送礼人 Lava 兑换 300 元忍冬 cos 服立减券">
+            <div class="voucher__inner">
+              <header class="voucher__head">
+                <span class="voucher__kicker">BIRTHDAY GIFT</span>
+                <span class="voucher__serial">NO. 1222</span>
+              </header>
+
+              <p class="voucher__to">TO : 小宝</p>
+              <p class="voucher__script">去变成喜欢的角色吧，<br>我陪你一起。</p>
+
+              <div class="voucher__amount">
+                <span class="voucher__number">300</span>
+                <span class="voucher__unit">元</span>
+              </div>
+              <p class="voucher__title">忍冬 cos 服立减券</p>
+
+              <div class="voucher__cut" aria-hidden="true"><span></span></div>
+
+              <p class="voucher__redeem">凭此截图找送礼人兑换</p>
+
+              <dl class="voucher__meta">
+                <div class="voucher__row"><dt>适用范围</dt><dd>忍冬 cos 服</dd></div>
+                <div class="voucher__row"><dt>有效期</dt><dd>长期有效</dd></div>
+                <div class="voucher__row"><dt>送礼人</dt><dd>Lava</dd></div>
+              </dl>
+
+              <p class="voucher__fineprint">单次使用，不找零。</p>
+
+              <footer class="voucher__foot">
+                <span class="voucher__sign">Lava</span>
+                <span class="voucher__seal" aria-hidden="true">12·22</span>
+              </footer>
+            </div>
+          </article>
+
+          <p class="save-hint">
+            <svg class="icon icon--camera" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 8.5A2.5 2.5 0 016.5 6H8l1.2-2h5.6L16 6h1.5A2.5 2.5 0 0120 8.5v9A2.5 2.5 0 0117.5 20h-11A2.5 2.5 0 014 17.5zM8.3 13.2a3.7 3.7 0 107.4 0 3.7 3.7 0 00-7.4 0z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            把这张券截图保存下来，兑换的时候拿给我看。
+          </p>
+
+          <div class="ps-note">
+            <span class="ps-note__stamp" aria-hidden="true">P.S.</span>
+            <p class="ps-note__text">页边还空着，下一页，我们慢慢写。</p>
+          </div>
+
+          <p class="gift-sign">2026.12.22</p>
+        </div>
+
+        <canvas class="confetti" id="confettiCanvas" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <svg class="footer__heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 20.5S4 15.6 4 9.5C4 6.5 6.4 4.5 9 4.5c1.5 0 2.7.7 3 1.7.3-1 1.5-1.7 3-1.7 2.6 0 5 2 5 5 0 6.1-8 11-8 11z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      </svg>
+      <p>to be continued<span>...</span></p>
+      <nav class="footer__nav" aria-label="页面导航">
+        <a class="footer__top" href="#contents">回到目录</a>
+        <span aria-hidden="true">·</span>
+        <a class="footer__top" href="#cover">回到第一页</a>
+      </nav>
+      <p class="footer__credit">BGM：Ukulele Song — Rafael Krux（CC0）</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
